@@ -1,0 +1,36 @@
+High-level route summary for maintainers.
+
+- Auth
+  - POST /auth/register
+  - POST /auth/login
+- Cows
+  - GET /api/cows
+  - POST /api/cows
+  - GET /api/cows/:id
+  - GET /api/cows/:id/history
+  - PUT /api/cows/:id
+  - DELETE /api/cows/:id
+- Transactions
+  - GET /api/transactions
+  - POST /api/transactions
+- Expenses
+  - GET /api/expenses
+  - POST /api/expenses
+- Medicines
+  - GET /api/medicines/master
+  - POST /api/medicines/master
+  - POST /api/medicines/administer
+  - GET /api/schedule/vaccines
+- Weights
+  - POST /api/weights
+- Feeding
+  - POST /api/feeding
+- Reports
+  - GET /api/reports/pnl
+  - GET /api/reports/monthly-pnl
+  - GET /api/reports/expense-breakdown
+  - GET /api/reports/dashboard
+- Export
+  - GET /api/export/cows
+  - GET /api/export/transactions
+  - GET /api/export/expenses
