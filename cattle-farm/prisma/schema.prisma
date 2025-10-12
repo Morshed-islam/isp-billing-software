@@ -1,0 +1,114 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cattle {
+  id            Int             @id @default(autoincrement())
+  tagNumber     String          @unique
+  name          String?
+  breed         String?
+  sex           Sex
+  dateOfBirth   DateTime?
+  purchaseDate  DateTime?
+  // Monetary values stored in minor units (cents)
+  purchasePrice Int?
+  status        CattleStatus    @default(ACTIVE)
+  notes         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  // Relations
+  sales         Sale[]
+  expenses      Expense[]
+  treatments    Treatment[]
+  vaccinations  Vaccination[]
+  weights       WeightRecord[]
+}
+
+enum Sex {
+  MALE
+  FEMALE
+}
+
+enum CattleStatus {
+  ACTIVE
+  SOLD
+  DEAD
+}
+
+model Sale {
+  id        Int      @id @default(autoincrement())
+  cattle    Cattle?  @relation(fields: [cattleId], references: [id])
+  cattleId  Int?
+  date      DateTime @default(now())
+  // Monetary values stored in minor units (cents)
+  price     Int
+  buyer     String?
+  // Weight stored in grams
+  weightGrams  Int?
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model Expense {
+  id        Int              @id @default(autoincrement())
+  cattle    Cattle?          @relation(fields: [cattleId], references: [id])
+  cattleId  Int?
+  date      DateTime         @default(now())
+  category  ExpenseCategory
+  // Monetary values stored in minor units (cents)
+  amount    Int
+  notes     String?
+  createdAt DateTime         @default(now())
+}
+
+enum ExpenseCategory {
+  FEED
+  MEDICINE
+  VACCINE
+  LABOR
+  MAINTENANCE
+  OTHER
+}
+
+model Treatment {
+  id        Int      @id @default(autoincrement())
+  cattle    Cattle   @relation(fields: [cattleId], references: [id])
+  cattleId  Int
+  date      DateTime @default(now())
+  medicine  String
+  dose      String?
+  vet       String?
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model Vaccination {
+  id        Int      @id @default(autoincrement())
+  cattle    Cattle   @relation(fields: [cattleId], references: [id])
+  cattleId  Int
+  date      DateTime @default(now())
+  vaccine   String
+  nextDue   DateTime?
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@index([nextDue])
+}
+
+model WeightRecord {
+  id        Int      @id @default(autoincrement())
+  cattle    Cattle   @relation(fields: [cattleId], references: [id])
+  cattleId  Int
+  date      DateTime @default(now())
+  // Weight stored in grams
+  weightGrams  Int
+}
